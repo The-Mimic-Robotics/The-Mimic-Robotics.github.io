@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIMIC: Low-Cost Imitation Learning Bimanual Mobile Manipulation Platform and Implementation on Kinova MOVO with Custom Universal Teleoperation System</title>
+  <meta name="description" content="MIMIC, a low-cost bimanual mobile manipulator for imitation learning, and the Axe4 universal teleoperation system for the Kinova MOVO. ENGR 490 capstone, Concordia University, 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MIMIC: Low-Cost Imitation Learning Bimanual Mobile Manipulation Platform and Implementation on Kinova MOVO with Custom Universal Teleoperation System">
+  <meta property="og:description" content="MIMIC, a low-cost bimanual mobile manipulator for imitation learning, and the Axe4 universal teleoperation system for the Kinova MOVO.">
+  <meta property="og:image" content="assets/hero-mimic-movo-axe.jpg">
+  <link rel="icon" type="image/png" href="assets/logo-mimic.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<header class="header">
+  <div class="container">
+    <h1><span class="title">MIMIC<span class="visually-hidden">:</span></span>
+      <span class="tagline">Low-Cost Imitation Learning Bimanual Mobile Manipulation Platform and Implementation on Kinova MOVO with Custom Universal Teleoperation System</span></h1>
+
+    <div class="authors">
+      <div class="author-line">
+        <span class="author-block">Achal Yogeshkumar Patel</span>
+        <span class="author-block">Mathias Desrochers</span>
+        <span class="author-block">Nathanael Eric McCooeye</span>
+        <span class="author-block">David Mitry Thomas</span>
+        <span class="author-block">Batyrkhan Aliyev</span>
+        <span class="author-block">Ali Eid</span>
+      </div>
+    </div>
+    <div class="affiliations">
+      <span>Concordia University, Montréal, QC, Canada</span><br>
+      <span>ENGR 490 — Multidisciplinary Capstone Design Project, April 2026</span>
+    </div>
+
+    <div class="authors supervisors">
+      <div class="author-line secondary">
+        <span class="author-block author-label">Supervised by</span>
+        <span class="author-block">Dr. Krzysztof Skonieczny<sup>1</sup></span>
+        <span class="author-block">Dr. David Meger<sup>2</sup></span>
+        <span class="author-block">Dr. Chris Yee Wong<sup>3</sup></span>
+      </div>
+    </div>
+    <div class="affiliations labs">
+      <span><sup>1</sup>Concordia University Aerospace Robotics Laboratory (CUARL)</span>
+      <span><sup>2</sup>McGill Mobile Robotics Lab (MRL)</span>
+      <span><sup>3</sup>Living with Assistive and Interactive Robots Lab (LAIR)</span>
+    </div>
+
+    <div class="logos">
+      <img src="assets/logo-concordia.png" alt="Concordia University logo" width="975" height="372" class="logo-wide">
+      <img src="assets/logo-mimic.png" alt="MIMIC logo" width="540" height="540" class="logo-square">
+    </div>
+
+    <nav class="links" aria-label="Project links">
+      <a class="btn dark" href="assets/mimic-capstone-final-report.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6V2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg>Report (PDF, 44 MB)</a>
+      <a class="btn dark" href="https://github.com/The-Mimic-Robotics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6L4 12l4.6-4.6L10 8.8 6.8 12l3.2 3.2-1.4 1.4zm6.8 0L14 15.2l3.2-3.2L14 8.8l1.4-1.4L20 12l-4.6 4.6z"/></svg>Code</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <img src="assets/hero-mimic-movo-axe.jpg" alt="Lab demonstration: the MIMIC robot at a wooden table on the left, the revamped Kinova MOVO with its two black Jaco arms in the centre, and a purple Axe4 teleoperation arm on a stand at the right, with an operator at a laptop." width="1600" height="900" fetchpriority="high">
+    <p class="hero-caption">Real-world AXE teleoperation testing on MOVO during dual-arm validation. MIMIC (left), the revamped Kinova MOVO (centre) and an Axe4 teleoperation arm (right).</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section class="section abstract" id="abstract">
+  <div class="container">
+    <h2>Abstract</h2>
+    <p>Bimanual mobile manipulation platforms present a significant cost barrier to imitation learning research, with commercial systems exceeding $200,000 and research platforms costing $30,000+. This project addresses this challenge through a dual-platform approach: developing MIMIC, a low-cost bimanual mobile manipulator built for under $3,000, and creating a universal teleoperation system for McGill University's Kinova MOVO robot compatible with imitation learning data collection.</p>
+    <p>MIMIC integrates the LeRobot framework for end-to-end imitation learning, enabling data collection, training, and deployment of Physical AI policies. Three state-of-the-art policy architectures—Action Chunking Transformer (ACT), SmolVLA, and X-VLA—were trained on 720 bimanual demonstration episodes and benchmarked on a complex tic-tac-toe handover task. X-VLA achieved &gt;70% success rates in modified environments, demonstrating research-grade physical AI capabilities on consumer hardware.</p>
+    <p>In parallel, the Axe4 ultra-low-cost 3D-printed bimanual teleoperation controller was developed for the Kinova MOVO platform, featuring forward kinematics, custom PCBs with IMU sensing, and ROS 2 integration. The MOVO platform was revamped with a unified compute stack, automated orchestration, and real-time collision avoidance via MoveIt Servo.</p>
+    <p>This dual-platform strategy mitigates risk by prototyping on MIMIC before deploying on expensive MOVO hardware, and demonstrates that low-cost consumer hardware combined with modern VLA architectures can achieve research-grade imitation learning performance.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="overview">
+  <div class="container">
+    <h2>Overview</h2>
+    <p>The Kinova MOVO is a bimanual mobile manipulation platform designed for research in navigation, manipulation, and human-robot interaction. Its mobile base and dexterous arms make its hardware a suitable candidate for retrofitting with imitation learning (IL) through teleoperation demonstration. This paper investigates the practical feasibility of this retrofit using a decommissioned Kinova MOVO belonging to McGill University's Mobile Robotics Lab.</p>
+    <p>Recognizing the risk of working directly on expensive MOVO hardware, a two-platform strategy was adopted. An ultra-low-cost "practice" bimanual mobile robot was developed to validate techniques in teleoperation, data collection, model training, etc. before deploying on an industrial platform. An ultra-low-cost, "universal" teleoperation arm, dubbed the Axe4, was also developed as a necessity as there existed no leader arm for a bimanual mobile setup. The Physical AI pipeline and AXE teleop interface are designed to be platform-agnostic, allowing for rapid transfer of learned behaviors from the low-cost MIMIC robot to the high-fidelity MOVO platform.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="mimic">
+  <div class="container">
+    <h2>MIMIC Platform</h2>
+    <p>Instead of JACO arms, MIMIC features two LeRobot SO-101 follower arms and two corresponding leader arms for one-to-one joint-mapped teleoperation. All arms were reprinted in carbon-fiber-reinforced PETG (PETG-CF). The Jetson Nano served adequately for arm teleoperation, data collection, and base control. However, it could not handle VLA model inference. Rather than purchasing a Jetson AGX Orin, the team assembled a custom PC, designated Jupiter, offering better price-to-performance for inference workloads. Jupiter is built around an AMD Ryzen 7 9000-series CPU and an NVIDIA RTX 5070 Ti GPU. The full robot (both arms, mobile base, all cameras) is now a single entity in the framework, enabling end-to-end data collection and policy deployment from one config file.</p>
+    <div class="pair">
+      <figure style="flex: 1.006">
+        <img src="assets/mimic-platform-labeled.png" alt="Labelled CAD render of MIMIC: two red and two blue SO-101 arms on a crossbar (1), mecanum-wheel mobile base (2), wrist and overhead cameras (3), and the custom PC mounted in the torso (4)." width="864" height="859" loading="lazy">
+        <figcaption>MIMIC platform labeled overview: (1) 2x LeRobot SO101 leader-follower arm pairs, (2) omni-directional mobile base, (3) camera system with 2x wrist cameras and 2x overhead cameras, (4) onboard compute using a custom PC with NVIDIA RTX 5070 Ti.</figcaption>
+      </figure>
+      <figure style="flex: 0.75">
+        <img src="assets/mimic-workspace.jpg" alt="Photo of the built MIMIC robot beside a wooden table with tic-tac-toe pieces, in front of a large window." width="900" height="1200" loading="lazy">
+        <figcaption>MIMIC at the wooden-table setup used during testing.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="axe4">
+  <div class="container">
+    <h2>Axe4 Teleoperation Controller</h2>
+    <p>The Axe4 is an ultra-low-cost, 3D-printed bimanual teleoperation controller designed as a universal interface for robotic arm systems. Unlike joint-mapped leader arms—which require geometric similarity to the follower—the Axe4 publishes end-effector pose topics compatible with any robotic arm supporting Cartesian velocity control. The servo encoders provide live angle measurements that are input into the forward kinematic rotation matrices to compute the end effector position of the point around which the handle orientation rotates. The three servos fully define the position of this point, and the handle's orientation is completely decoupled from the arm, while the handle's IMU transmits orientation via bluetooth through the custom ESP32 PCB. The Axe4 was successfully deployed on the physical MOVO platform, demonstrating bimanual Cartesian velocity control of both Jaco arms and omnidirectional base navigation.</p>
+    <figure class="narrow">
+      <img src="assets/axe-labeled.png" alt="Labelled CAD render of the Axe4 teleoperation arm, with numbered callouts on the handle, universal joint, joint encoders, mounting base and elastic mechanism, and two circular insets showing the docked arm and the PCB inside the handle." width="1400" height="1128" loading="lazy">
+      <figcaption>AXE teleoperation arm: (1) ergonomic handle with joystick input, (2) universal-joint orientation decoupler, (3) 3x joint-angle position encoders, (4) mounting base and homing station, (5) gravity-compensation elastic mechanism. Inset annotation highlights the custom PCB stack: ESP32, IMU orientation sensing, and end-effector trigger interface.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/axe-iterations.png" alt="Three renders of the Axe4 design side by side: Revision 0 with truss links and a prismatic base, Revision 1 with circular links and a double elbow, and the final revision with a single elbow and circular post mount, each with a bullet list of features." width="1600" height="770" loading="lazy">
+      <figcaption>Axe4 design iterations.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="movo">
+  <div class="container">
+    <h2>MOVO Integration</h2>
+    <p>Kinova MOVO is a commercial bimanual mobile manipulator (valued &gt;$200K). It features two Kinova Jaco 7-DoF arms, an omnidirectional base, and was collecting dust due to outdated and fragmented software. A unified orchestration script (<code>start_robot.py</code>) was implemented on the Jetson AGX Orin. This replaces a multi-terminal manual process with a single-command initialization. A custom homing system was developed that allows defining and saving arbitrary joint configurations as named presets. A Jacobian-based joint locking middleware was implemented to enable constrained end-effector control. MoveIt Servo was integrated for real-time collision-aware motion planning. The MOVO infrastructure is now fully operational and compatible with the same LeRobot-based data pipelines. While the Axe4 teleoperation and data collection pipelines were successfully established on the MOVO hardware, full Vision-Language-Action (VLA) policy deployment was not achieved.</p>
+    <figure>
+      <img src="assets/fig-axe-movo-architecture.png" alt="Block diagram of the AXE-to-MOVO architecture: AXE arm servos and ESP32 feed the operator laptop over USB and BLE; the laptop sends UDP/ROS 2 commands over Wi-Fi 6E to the Jetson AGX Orin, which drives the Arm NUC and Jaco arms over Ethernet and the Base NUC and omni base over CAN." width="1600" height="412" loading="lazy">
+      <figcaption>AXE-to-MOVO architecture. The AXE Teleoperator Arm sends servo positions via USB and handle orientation via BLE to the Operator Laptop, which computes forward kinematics and packages LeRobot-compatible pose/twist commands. These traverse a Wi-Fi 6E UDP/ROS 2 link to the Jetson AGX Orin orchestrator, which drives the Arm NUC (Jaco arms via Ethernet) and Base NUC (Omni Base via CAN).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="pipeline">
+  <div class="container">
+    <h2>Physical AI Pipeline</h2>
+    <p>Demonstrations are collected via bimanual teleoperation and packaged into the LeRobot v3 format, hosted on the Hugging Face Hub. The policies were trained on 720 successful demonstration episodes of the bimanual tic-tac-toe handover task (over 40 GB), recorded at 15 Hz, across local consumer GPUs and the 80 GB NVIDIA A100 nodes of Concordia's SPEED cluster. The project evaluated three distinct architectures: ACT served as a reliable kinematic baseline, SmolVLA introduced token-based language conditioning, and X-VLA provided the most robust continuous control by bridging semantic reasoning with flow-matching diffusion. The integrated AI autonomously plays interactive tic-tac-toe against a human opponent, with the reasoning agent dynamically prompting the physical AI to execute precise bimanual piece handovers and placements.</p>
+    <figure>
+      <img src="assets/fig-pipeline.png" alt="Pipeline diagram: teleoperation, episode recording and LeRobot v3 packaging upload to the Hugging Face Hub; policy training on several GPUs and the SPEED A100 with W&amp;B logging; the model goes to the Jupiter onboard PC for VLA inference driving the SO-101 arms and mecanum base, with an LLM agent injecting prompts from speech." width="1600" height="505" loading="lazy">
+      <figcaption>MIMIC training-to-deployment pipeline: teleoperation recording and LeRobot v3 packaging; Hugging Face Hub as the shared model and dataset registry; a heterogeneous training fleet with W&amp;B telemetry; onboard inference on Jupiter with cloud-based LLM prompt injection.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="results">
+  <div class="container">
+    <h2>Results</h2>
+    <p>The benchmarking task centered on a complex bimanual tic-tac-toe sequence. At the start of each trial, red ‘X’ and blue ‘O’ pieces were scattered randomly within a tape-bounded “piece zone.” The robot was required to autonomously: (1) visually locate and grasp a target red piece from the randomized zone, (2) perform a coordinated bimanual handover to the secondary arm, and (3) accurately place the piece into the commanded square on the board. To rigorously evaluate physical reliability, deployment benchmarking was moved to an entirely new room for a live demonstration. This introduced significant real-world variables: different background scenery, completely new lighting conditions, distinct shadow distributions, and slight deviations in the robot's starting position relative to the table.</p>
+    <p>Operating in the live demo environment, X-VLA successfully surpassed the &gt;70% target in most task execution phases (Picking: ~70%, Handover: 95%, Placing: ~50%).</p>
+    <div class="table-wrap">
+      <table class="results wrap">
+        <thead>
+          <tr><th>Policy</th><th>Live demo in a new room</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ACT</td><td>Failed — heavily overfit to the lighting and background of the original training room</td></tr>
+          <tr><td>SmolVLA</td><td>Struggled — failed to achieve a reliable success rate</td></tr>
+          <tr><td><strong>X-VLA</strong></td><td class="best">Succeeded — Picking ~70%, Handover 95%, Placing ~50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="trials">
+      <summary>Full 15-trial log: Live Trial Results for X-VLA (Batch 40, trained on SPEED cluster)</summary>
+      <div class="table-wrap">
+        <table class="results">
+          <thead>
+            <tr><th>Trial</th><th>Placement zone</th><th>Pick</th><th>Handover</th><th>Place</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Top Right</td><td>✓</td><td>✓</td><td>✓</td><td><strong>Success</strong></td></tr>
+            <tr><td>2</td><td>Top Right</td><td>✓</td><td>✓</td><td>✗</td><td>Fail</td></tr>
+            <tr><td>3</td><td>Top Right</td><td>✗</td><td>–</td><td>–</td><td>Fail</td></tr>
+            <tr><td>4</td><td>Top Right</td><td>✓</td><td>✓</td><td>✓</td><td><strong>Success</strong></td></tr>
+            <tr><td>5</td><td>Top Right</td><td>✓</td><td>✓</td><td>✗</td><td>Fail</td></tr>
+            <tr><td>6</td><td>Center</td><td>✓</td><td>✓</td><td>✓</td><td><strong>Success</strong></td></tr>
+            <tr><td>7</td><td>Center</td><td>✗</td><td>–</td><td>–</td><td>Fail</td></tr>
+            <tr><td>8</td><td>Center</td><td>✗</td><td>–</td><td>–</td><td>Fail</td></tr>
+            <tr><td>9</td><td>Center</td><td>✓</td><td>✓</td><td>✗</td><td>Fail</td></tr>
+            <tr><td>10</td><td>Center</td><td>✓</td><td>✓</td><td>✓</td><td><strong>Success</strong></td></tr>
+            <tr><td>11</td><td>Bottom Left</td><td>✓</td><td>✓</td><td>✓</td><td><strong>Success</strong></td></tr>
+            <tr><td>12</td><td>Bottom Left</td><td>✓</td><td>✗</td><td>–</td><td>Fail</td></tr>
+            <tr><td>13</td><td>Bottom Left</td><td>✗</td><td>–</td><td>–</td><td>Fail</td></tr>
+            <tr><td>14</td><td>Bottom Left</td><td>✓</td><td>✓</td><td>✗</td><td>Fail</td></tr>
+            <tr><td>15</td><td>Bottom Left</td><td>✓</td><td>✓</td><td>✗</td><td>Fail</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <figure class="narrow">
+      <img src="assets/pick-handover-place.jpg" alt="Three rows of camera views from an X-VLA evaluation episode, each with two wrist-camera views and one overhead view, showing the red piece being picked, handed between the arms, and placed on the tic-tac-toe board." width="1400" height="1120" loading="lazy">
+      <figcaption>Demonstrations of successful completion of pick, handover and place.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/robustness-shifted-conditions.jpg" alt="Three photos of the robot arms working at the table in dim light, with hard shadows cast by a flashlight held by a person standing nearby." width="1600" height="642" loading="lazy">
+      <figcaption>Robustness demonstrations under shifted conditions after augmentation-driven tuning.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="cost">
+  <div class="container">
+    <h2>Cost</h2>
+    <p><strong>Design Objective C: Keeping design and build low-cost set out to be under $3,000. Status: Achieved (Target Redefined).</strong></p>
+    <p>Through the use of open-source LeRobot hardware, 3D-printed components, and consumer-grade electronics, the team successfully developed the core bimanual mobile manipulator for approximately $2,500. As the project scaled, the requirement for edge AI inference of large-scale VLAs necessitated the installation of the Jupiter PC, which pushed the overall platform cost to just under $5,500. Even at $5,500, the platform remains an ultra-low-cost alternative to the &gt;$200,000 MOVO or typical $30,000+ research platforms.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="acknowledgements">
+  <div class="container">
+    <h2>Acknowledgements</h2>
+    <p>Thank you to our supervisors, Dr. Krzysztof Skonieczny, Dr. David Meger, and Dr. Chris Yee Wong, and to Concordia University's Aerospace Robotics Laboratory, the McGill Mobile Robotics Lab, and the Living with Assistive and Interactive Robots Lab. Thank you to our investors, the Gina Cody School Innovation Fund and the Engineering and Computer Science Association, and to the Concordia IEEE Chapter.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="section" id="bibtex">
+  <div class="container">
+    <h2>BibTeX</h2>
+<pre class="bibtex"><code>@techreport{patel2026mimic,
+  title       = {{MIMIC}: Low-Cost Imitation Learning Bimanual Mobile Manipulation Platform and Implementation on {Kinova MOVO} with Custom Universal Teleoperation System},
+  author      = {Patel, Achal Yogeshkumar and Desrochers, Mathias and McCooeye, Nathanael Eric and Thomas, David Mitry and Aliyev, Batyrkhan and Eid, Ali},
+  institution = {Concordia University},
+  address     = {Montr{\'e}al, QC, Canada},
+  type        = {{ENGR} 490 Capstone Final Report},
+  month       = apr,
+  year        = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer>
+  <p><a href="#top">Back to top &uarr;</a></p>
+  <p>Page layout inspired by the TD-MPC and DriftQL project pages.</p>
+</footer>
+
+</body>
+</html>
