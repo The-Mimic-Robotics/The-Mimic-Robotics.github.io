@@ -1,25 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418" role="img" aria-labelledby="t d" font-family="'Noto Sans', Arial, sans-serif">
 <title id="t">Max X-VLA batch size by training machine</title><desc id="d">From Table VI: SPEED Cluster 4xA100 80 GB batch 40; Odin RTX 3090 Ti 24 GB batch 9; Secondary 1 RTX 3090 24 GB batch 9; Jupiter RTX 5070 Ti 12 GB batch 4; Secondary 2 RTX 3080 Ti 12 GB batch 4.</desc>
+<defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b74ee"/><stop offset="1" stop-color="#9b4cf0"/></linearGradient></defs>
 <rect width="800" height="418" fill="#ffffff"/>
 <text x="274" y="46" font-size="23" fill="#363636" text-anchor="end" font-weight="700" dominant-baseline="middle">SPEED Cluster</text>
 <text x="274" y="69" font-size="18" fill="#6b6b6b" text-anchor="end" font-weight="400" dominant-baseline="middle">4×A100 · 80 GB</text>
-<path d="M290,33 H696.0 Q700.0,33 700.0,37 V73 Q700.0,77 696.0,77 H290 Z" fill="#6d3fc4"/>
-<text x="712.0" y="56.0" font-size="24" fill="#363636" text-anchor="start" font-weight="700" dominant-baseline="middle">40</text>
+<path d="M290,33 H696.0 Q700.0,33 700.0,37 V73 Q700.0,77 696.0,77 H290 Z" fill="url(#brand)"/>
+<text x="712.0" y="56.0" font-size="24" fill="#6d3fc4" text-anchor="start" font-weight="700" dominant-baseline="middle">40</text>
 <text x="274" y="114" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Odin</text>
 <text x="274" y="137" font-size="18" fill="#6b6b6b" text-anchor="end" font-weight="400" dominant-baseline="middle">RTX 3090 Ti · 24 GB</text>
-<path d="M290,101 H378.25 Q382.25,101 382.25,105 V141 Q382.25,145 378.25,145 H290 Z" fill="#b79df0"/>
+<path d="M290,101 H378.25 Q382.25,101 382.25,105 V141 Q382.25,145 378.25,145 H290 Z" fill="#d6cbfa"/>
 <text x="394.25" y="124.0" font-size="24" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">9</text>
 <text x="274" y="182" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Secondary 1</text>
 <text x="274" y="205" font-size="18" fill="#6b6b6b" text-anchor="end" font-weight="400" dominant-baseline="middle">RTX 3090 · 24 GB</text>
-<path d="M290,169 H378.25 Q382.25,169 382.25,173 V209 Q382.25,213 378.25,213 H290 Z" fill="#b79df0"/>
+<path d="M290,169 H378.25 Q382.25,169 382.25,173 V209 Q382.25,213 378.25,213 H290 Z" fill="#d6cbfa"/>
 <text x="394.25" y="192.0" font-size="24" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">9</text>
 <text x="274" y="250" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Jupiter</text>
 <text x="274" y="273" font-size="18" fill="#6b6b6b" text-anchor="end" font-weight="400" dominant-baseline="middle">RTX 5070 Ti · 12 GB</text>
-<path d="M290,237 H327.0 Q331.0,237 331.0,241 V277 Q331.0,281 327.0,281 H290 Z" fill="#b79df0"/>
+<path d="M290,237 H327.0 Q331.0,237 331.0,241 V277 Q331.0,281 327.0,281 H290 Z" fill="#d6cbfa"/>
 <text x="343.0" y="260.0" font-size="24" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">4</text>
 <text x="274" y="318" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Secondary 2</text>
 <text x="274" y="341" font-size="18" fill="#6b6b6b" text-anchor="end" font-weight="400" dominant-baseline="middle">RTX 3080 Ti · 12 GB</text>
-<path d="M290,305 H327.0 Q331.0,305 331.0,309 V345 Q331.0,349 327.0,349 H290 Z" fill="#b79df0"/>
+<path d="M290,305 H327.0 Q331.0,305 331.0,309 V345 Q331.0,349 327.0,349 H290 Z" fill="#d6cbfa"/>
 <text x="343.0" y="328.0" font-size="24" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">4</text>
 <line x1="290" x2="290" y1="24" y2="358" stroke="#9a9a9a" stroke-width="1.5"/>
 <text x="20" y="392" font-size="19" fill="#6b6b6b" text-anchor="start" font-weight="400" dominant-baseline="middle">Max batch size for X-VLA training, per machine</text>

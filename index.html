@@ -80,11 +80,10 @@
 
 <hr class="divider">
 
-<section class="section" id="overview">
+<section class="section lead" id="overview">
   <div class="container">
     <h2>Overview</h2>
-    <p>The Kinova MOVO is a bimanual mobile manipulation platform designed for research in navigation, manipulation, and human-robot interaction. Its mobile base and dexterous arms make its hardware a suitable candidate for retrofitting with imitation learning (IL) through teleoperation demonstration. This paper investigates the practical feasibility of this retrofit using a decommissioned Kinova MOVO belonging to McGill University's Mobile Robotics Lab.</p>
-    <p>Recognizing the risk of working directly on expensive MOVO hardware, a two-platform strategy was adopted. An ultra-low-cost "practice" bimanual mobile robot was developed to validate techniques in teleoperation, data collection, model training, etc. before deploying on an industrial platform. An ultra-low-cost, "universal" teleoperation arm, dubbed the Axe4, was also developed as a necessity as there existed no leader arm for a bimanual mobile setup. The Physical AI pipeline and AXE teleop interface are designed to be platform-agnostic, allowing for rapid transfer of learned behaviors from the low-cost MIMIC robot to the high-fidelity MOVO platform.</p>
+    <p>Recognizing the risk of working directly on expensive MOVO hardware, a two-platform strategy was adopted: techniques are validated on MIMIC, an ultra-low-cost “practice” robot, before deploying on McGill's Kinova MOVO. The Axe4, a “universal” teleoperation arm, was developed as no leader arm existed for a bimanual mobile setup.</p>
   </div>
 </section>
 
@@ -93,15 +92,19 @@
 <section class="section" id="mimic">
   <div class="container">
     <h2>MIMIC Platform</h2>
-    <p>Instead of JACO arms, MIMIC features two LeRobot SO-101 follower arms and two corresponding leader arms for one-to-one joint-mapped teleoperation. All arms were reprinted in carbon-fiber-reinforced PETG (PETG-CF). The Jetson Nano served adequately for arm teleoperation, data collection, and base control. However, it could not handle VLA model inference. Rather than purchasing a Jetson AGX Orin, the team assembled a custom PC, designated Jupiter, offering better price-to-performance for inference workloads. Jupiter is built around an AMD Ryzen 7 9000-series CPU and an NVIDIA RTX 5070 Ti GPU. The full robot (both arms, mobile base, all cameras) is now a single entity in the framework, enabling end-to-end data collection and policy deployment from one config file.</p>
+    <p>MIMIC pairs two LeRobot SO-101 follower arms with two leader arms for one-to-one joint-mapped teleoperation. Onboard, a custom PC, Jupiter, runs VLA inference; the full robot is a single entity in the framework, from data collection to policy deployment.</p>
     <div class="pair">
       <figure style="flex: 1.006">
         <img src="assets/mimic-platform-labeled.png" alt="Labelled CAD render of MIMIC: two red and two blue SO-101 arms on a crossbar (1), mecanum-wheel mobile base (2), wrist and overhead cameras (3), and the custom PC mounted in the torso (4)." width="864" height="859" loading="lazy">
-        <figcaption>MIMIC platform labeled overview: (1) 2x LeRobot SO101 leader-follower arm pairs, (2) omni-directional mobile base, (3) camera system with 2x wrist cameras and 2x overhead cameras, (4) onboard compute using a custom PC with NVIDIA RTX 5070 Ti.</figcaption>
+        <figcaption>(1) 2× SO-101 leader-follower arm pairs, (2) omni-directional mobile base, (3) 2 wrist + 2 overhead cameras, (4) onboard custom PC with RTX 5070 Ti.</figcaption>
+      </figure>
+      <figure style="flex: 0.5625">
+        <video src="assets/video-mimic-working.mp4" poster="assets/video-mimic-working-poster.jpg" width="720" height="1280" autoplay muted loop playsinline controls preload="none" aria-label="At demo day, a MIMIC arm picks up a red X piece, hands it to the other arm, which places it on the tic-tac-toe board."></video>
+        <figcaption>MIMIC at demo day: pick, handover and place of a red X.</figcaption>
       </figure>
       <figure style="flex: 0.75">
         <img src="assets/mimic-workspace.jpg" alt="Photo of the built MIMIC robot beside a wooden table with tic-tac-toe pieces, in front of a large window." width="900" height="1200" loading="lazy">
-        <figcaption>MIMIC at the wooden-table setup used during testing.</figcaption>
+        <figcaption>MIMIC at the testing table.</figcaption>
       </figure>
     </div>
   </div>
@@ -112,15 +115,15 @@
 <section class="section" id="movo">
   <div class="container">
     <h2>MOVO Integration</h2>
-    <p>Kinova MOVO is a commercial bimanual mobile manipulator (valued &gt;$200K). It features two Kinova Jaco 7-DoF arms, an omnidirectional base, and was collecting dust due to outdated and fragmented software. A unified orchestration script (<code>start_robot.py</code>) was implemented on the Jetson AGX Orin. This replaces a multi-terminal manual process with a single-command initialization. A custom homing system was developed that allows defining and saving arbitrary joint configurations as named presets. A Jacobian-based joint locking middleware was implemented to enable constrained end-effector control. MoveIt Servo was integrated for real-time collision-aware motion planning. The MOVO infrastructure is now fully operational and compatible with the same LeRobot-based data pipelines. While the Axe4 teleoperation and data collection pipelines were successfully established on the MOVO hardware, full Vision-Language-Action (VLA) policy deployment was not achieved.</p>
+    <p>Kinova MOVO, a commercial bimanual mobile manipulator (valued &gt;$200K), was collecting dust due to outdated and fragmented software. It was revamped with single-command initialization and MoveIt Servo collision avoidance. Axe4 teleoperation and data collection pipelines were established on MOVO; full VLA policy deployment was not achieved.</p>
     <div class="pair tall">
       <figure style="flex: 0.893">
         <img src="assets/movo-platform-labeled.png" alt="Labelled render of the Kinova MOVO with numbered callouts 1 to 6 on the arms and hands, the mobile base, the head camera bar, and the upper, middle and lower torso." width="865" height="969" loading="lazy">
-        <figcaption>MOVO platform labeled overview. Label mapping: (1) 2x Kinova JACO Gen2 arms, (2) omni-directional mobile base, (3) 3x Intel RealSense D455 depth cameras (upgraded from Microsoft Kinect2), (4) onboard compute with 2x Intel NUC and NVIDIA Orin, (5) 6GHz wireless LAN, (6) MoveIt2 proprioception and collision avoidance pipeline.</figcaption>
+        <figcaption>(1) 2× Kinova JACO Gen2 arms, (2) omni-directional base, (3) 3× Intel RealSense D455 cameras, (4) 2× Intel NUC + NVIDIA Orin, (5) 6GHz wireless LAN, (6) MoveIt2 collision avoidance.</figcaption>
       </figure>
       <figure style="flex: 0.5625">
         <video src="assets/video-movo-bimanual.mp4" poster="assets/video-movo-bimanual-poster.jpg" width="720" height="1280" autoplay muted loop playsinline controls preload="none" aria-label="A team member beside the Kinova MOVO in a lab, moving both of its arms together with a handheld game controller."></video>
-        <figcaption>Bimanual teleoperation of MOVO in the lab: a team member moves both JACO arms with a handheld game controller.</figcaption>
+        <figcaption>Bimanual teleoperation of MOVO with a game controller.</figcaption>
       </figure>
     </div>
   </div>
@@ -131,20 +134,20 @@
 <section class="section" id="axe4">
   <div class="container">
     <h2>Axe4 Teleoperation Controller</h2>
-    <p>The Axe4 is an ultra-low-cost, 3D-printed bimanual teleoperation controller designed as a universal interface for robotic arm systems. Unlike joint-mapped leader arms—which require geometric similarity to the follower—the Axe4 publishes end-effector pose topics compatible with any robotic arm supporting Cartesian velocity control. The servo encoders provide live angle measurements that are input into the forward kinematic rotation matrices to compute the end effector position of the point around which the handle orientation rotates. The three servos fully define the position of this point, and the handle's orientation is completely decoupled from the arm, while the handle's IMU transmits orientation via bluetooth through the custom ESP32 PCB. The Axe4 was successfully deployed on the physical MOVO platform, demonstrating bimanual Cartesian velocity control of both Jaco arms and omnidirectional base navigation.</p>
+    <p>The Axe4 is an ultra-low-cost, 3D-printed bimanual teleoperation controller. Unlike joint-mapped leader arms, it publishes end-effector poses usable by any arm supporting Cartesian velocity control. On MOVO, it drove both Jaco arms and the omnidirectional base.</p>
     <div class="pair">
       <figure style="flex: 1.241">
         <img src="assets/axe-labeled.png" alt="Labelled CAD render of the Axe4 teleoperation arm, with numbered callouts on the handle, universal joint, joint encoders, mounting base and elastic mechanism, and two circular insets showing the docked arm and the PCB inside the handle." width="1400" height="1128" loading="lazy">
-        <figcaption>AXE teleoperation arm: (1) ergonomic handle with joystick input, (2) universal-joint orientation decoupler, (3) 3x joint-angle position encoders, (4) mounting base and homing station, (5) gravity-compensation elastic mechanism. Inset annotation highlights the custom PCB stack: ESP32, IMU orientation sensing, and end-effector trigger interface.</figcaption>
+        <figcaption>(1) handle with joystick, (2) universal-joint orientation decoupler, (3) 3× joint encoders, (4) mounting base and homing station, (5) gravity-compensation elastic. Inset: custom PCB with ESP32, IMU and trigger.</figcaption>
       </figure>
       <figure style="flex: 1.778">
         <video src="assets/video-axe-teleop.mp4" poster="assets/video-axe-teleop-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="none" aria-label="At a public demo, a seated operator moves two pole-mounted AXE arms beside a laptop while the Kinova MOVO's two arms follow his movements."></video>
-        <figcaption>AXE teleoperation of MOVO at a public demo: the seated operator moves two AXE arms and the MOVO's arms follow.</figcaption>
+        <figcaption>Axe4 teleoperation of MOVO at a public demo.</figcaption>
       </figure>
     </div>
     <figure>
       <img src="assets/fig-axe-movo-architecture.png" alt="Block diagram of the AXE-to-MOVO architecture: AXE arm servos and ESP32 feed the operator laptop over USB and BLE; the laptop sends UDP/ROS 2 commands over Wi-Fi 6E to the Jetson AGX Orin, which drives the Arm NUC and Jaco arms over Ethernet and the Base NUC and omni base over CAN." width="1600" height="412" loading="lazy">
-      <figcaption>AXE-to-MOVO architecture. The AXE Teleoperator Arm sends servo positions via USB and handle orientation via BLE to the Operator Laptop, which computes forward kinematics and packages LeRobot-compatible pose/twist commands. These traverse a Wi-Fi 6E UDP/ROS 2 link to the Jetson AGX Orin orchestrator, which drives the Arm NUC (Jaco arms via Ethernet) and Base NUC (Omni Base via CAN).</figcaption>
+      <figcaption>Axe4-to-MOVO architecture: servo positions (USB) and handle orientation (BLE) reach the operator laptop, which sends pose/twist commands over Wi-Fi 6E to the Jetson AGX Orin driving the arms and base.</figcaption>
     </figure>
   </div>
 </section>
@@ -154,10 +157,15 @@
 <section class="section" id="pipeline">
   <div class="container">
     <h2>Physical AI Pipeline</h2>
-    <p>Demonstrations are collected via bimanual teleoperation and packaged into the LeRobot v3 format, hosted on the Hugging Face Hub. The policies were trained on 720 successful demonstration episodes of the bimanual tic-tac-toe handover task (over 40 GB), recorded at 15 Hz, across local consumer GPUs and the 80 GB NVIDIA A100 nodes of Concordia's SPEED cluster. The project evaluated three distinct architectures: ACT served as a reliable kinematic baseline, SmolVLA introduced token-based language conditioning, and X-VLA provided the most robust continuous control by bridging semantic reasoning with flow-matching diffusion. The integrated AI autonomously plays interactive tic-tac-toe against a human opponent, with the reasoning agent dynamically prompting the physical AI to execute precise bimanual piece handovers and placements.</p>
+    <p>Demonstrations collected via bimanual teleoperation are packaged in LeRobot v3 format on the Hugging Face Hub. Policies were trained on 720 successful demonstration episodes across local consumer GPUs and Concordia's SPEED cluster; a reasoning agent then prompts the physical AI to play tic-tac-toe against a human.</p>
     <figure>
       <img src="assets/fig-pipeline.png" alt="Pipeline diagram: teleoperation, episode recording and LeRobot v3 packaging upload to the Hugging Face Hub; policy training on several GPUs and the SPEED A100 with W&amp;B logging; the model goes to the Jupiter onboard PC for VLA inference driving the SO-101 arms and mecanum base, with an LLM agent injecting prompts from speech." width="1600" height="505" loading="lazy">
-      <figcaption>MIMIC training-to-deployment pipeline: teleoperation recording and LeRobot v3 packaging; Hugging Face Hub as the shared model and dataset registry; a heterogeneous training fleet with W&amp;B telemetry; onboard inference on Jupiter with cloud-based LLM prompt injection.</figcaption>
+      <figcaption>Training-to-deployment pipeline: teleoperation recording, Hugging Face Hub, a heterogeneous training fleet, and onboard inference on Jupiter with LLM prompt injection.</figcaption>
+    </figure>
+
+    <figure class="narrow">
+      <a href="assets/chart-xvla-max-batch.svg"><img src="assets/chart-xvla-max-batch.svg" alt="Bar chart of the maximum stable X-VLA batch size per training machine: SPEED Cluster (4×A100, 80 GB) 40; Odin (RTX 3090 Ti, 24 GB) 9; Secondary 1 (RTX 3090, 24 GB) 9; Jupiter (RTX 5070 Ti, 12 GB) 4; Secondary 2 (RTX 3080 Ti, 12 GB) 4." width="800" height="418" loading="lazy" class="chart"></a>
+      <figcaption>Distributed hardware: the largest stable X-VLA batch per training machine. The SPEED A100 nodes enabled batch 40.</figcaption>
     </figure>
 
     <div class="table-wrap">
@@ -173,7 +181,7 @@
           <tr><td><code>displacement_handover</code></td><td>Handover+Nav</td><td>45</td><td>30</td><td>4</td></tr>
           <tr><td><code>mobile_base</code></td><td>Navigation</td><td>40+</td><td>30</td><td>4</td></tr>
           <tr><td><code>cloth_folding</code></td><td>Cloth fold</td><td>30+</td><td>30</td><td>4</td></tr>
-          <tr class="total"><td><strong>Total</strong></td><td></td><td><strong>1340+</strong></td><td></td><td></td></tr>
+          <tr class="total hl"><td><strong>Total</strong></td><td></td><td class="key"><strong>1340+</strong></td><td></td><td></td></tr>
         </tbody>
       </table>
       <p class="table-note">All datasets hosted under <code>Mimic-Robotics</code> in LeRobot v3 format (Parquet + MP4).</p>
@@ -186,8 +194,7 @@
 <section class="section" id="results">
   <div class="container">
     <h2>Results</h2>
-    <p>The benchmarking task centered on a complex bimanual tic-tac-toe sequence. At the start of each trial, red ‘X’ and blue ‘O’ pieces were scattered randomly within a tape-bounded “piece zone.” The robot was required to autonomously: (1) visually locate and grasp a target red piece from the randomized zone, (2) perform a coordinated bimanual handover to the secondary arm, and (3) accurately place the piece into the commanded square on the board. To rigorously evaluate physical reliability, deployment benchmarking was moved to an entirely new room for a live demonstration. This introduced significant real-world variables: different background scenery, completely new lighting conditions, distinct shadow distributions, and slight deviations in the robot's starting position relative to the table.</p>
-    <p>Operating in the live demo environment, X-VLA successfully surpassed the &gt;70% target in most task execution phases (Picking: ~70%, Handover: 95%, Placing: ~50%).</p>
+    <p>Three policies were benchmarked live in an entirely new room, with new lighting and background, on a bimanual tic-tac-toe sequence: pick a red piece, hand it over, place it on the commanded square. X-VLA surpassed the &gt;70% target in most task execution phases (Picking: ~70%, Handover: 95%, Placing: ~50%).</p>
 
     <div class="table-wrap">
       <table class="results models">
@@ -198,7 +205,7 @@
         <tbody>
           <tr><td>ACT</td><td>~50M</td><td>CVAE</td><td>✗</td><td>12 GB</td><td>High-precision continuous control via action chunking.</td></tr>
           <tr><td>SmolVLA</td><td>~1.28B</td><td>Trans&shy;former</td><td>✓</td><td>24 GB</td><td>Multimodal semantic reasoning and vision-language grounding.</td></tr>
-          <tr><td><strong>X-VLA</strong></td><td>~0.9B</td><td>Diffusion</td><td>✓</td><td>80 GB<sup>†</sup></td><td>Fluid semantic &amp; continuous control with flow-matching.</td></tr>
+          <tr class="hl"><td class="key"><strong>X-VLA</strong></td><td>~0.9B</td><td>Diffusion</td><td>✓</td><td>80 GB<sup>†</sup></td><td>Fluid semantic &amp; continuous control with flow-matching.</td></tr>
         </tbody>
       </table>
       <p class="table-note"><sup>†</sup> For effective batch sizes during training. Inference is lightweight on local/onboard hardware.</p>
@@ -212,7 +219,7 @@
         <tbody>
           <tr><td>ACT</td><td>Failed — heavily overfit to the lighting and background of the original training room</td></tr>
           <tr><td>SmolVLA</td><td>Struggled — failed to achieve a reliable success rate</td></tr>
-          <tr><td><strong>X-VLA</strong></td><td class="best">Succeeded — Picking ~70%, Handover 95%, Placing ~50%</td></tr>
+          <tr class="hl"><td class="key"><strong>X-VLA</strong></td><td class="best">Succeeded — Picking ~70%, Handover 95%, Placing ~50%</td></tr>
         </tbody>
       </table>
     </div>
@@ -220,11 +227,11 @@
     <div class="pair">
       <figure style="flex: 1.732">
         <a href="assets/chart-phase-success.svg"><img src="assets/chart-phase-success.svg" alt="Stacked bar chart of the 15 X-VLA live trials. Picking: 11 passed, 4 failed. Handover: 10 passed, 1 failed, 4 not reached. Placing: 5 passed, 5 failed, 5 not reached. Overall: 5 successes, 10 fails." width="800" height="462" loading="lazy" class="chart"></a>
-        <figcaption>Live trial results for X-VLA (batch 40, trained on SPEED cluster): number of the 15 trials that passed each phase, counted from the trial log.</figcaption>
+        <figcaption>X-VLA live trials (batch 40, SPEED cluster): how many of the 15 trials passed each phase.</figcaption>
       </figure>
       <figure style="flex: 1.25">
         <img src="assets/pick-handover-place.jpg" alt="Three rows of camera views from an X-VLA evaluation episode, each with two wrist-camera views and one overhead view, showing the red piece being picked, handed between the arms, and placed on the tic-tac-toe board." width="1400" height="1120" loading="lazy">
-        <figcaption>Demonstrations of successful completion of pick, handover and place.</figcaption>
+        <figcaption>Successful pick, handover and place.</figcaption>
       </figure>
     </div>
 
@@ -256,19 +263,18 @@
       </div>
     </details>
 
-    <figure>
-      <img src="assets/robustness-shifted-conditions.jpg" alt="Three photos of the robot arms working at the table in dim light, with hard shadows cast by a flashlight held by a person standing nearby." width="1600" height="642" loading="lazy">
-      <figcaption>Robustness demonstrations under shifted conditions after augmentation-driven tuning.</figcaption>
-    </figure>
-
-    <div class="pair">
-      <figure style="flex: 1.914">
-        <a href="assets/chart-xvla-max-batch.svg"><img src="assets/chart-xvla-max-batch.svg" alt="Bar chart of the maximum stable X-VLA batch size per training machine: SPEED Cluster (4×A100, 80 GB) 40; Odin (RTX 3090 Ti, 24 GB) 9; Secondary 1 (RTX 3090, 24 GB) 9; Jupiter (RTX 5070 Ti, 12 GB) 4; Secondary 2 (RTX 3080 Ti, 12 GB) 4." width="800" height="418" loading="lazy" class="chart"></a>
-        <figcaption>Distributed hardware architecture: the largest stable X-VLA batch on each training machine. The SPEED A100 nodes enabled batch 40, the batch used for the live-trial X-VLA policy.</figcaption>
-      </figure>
-      <figure style="flex: 1.638">
-        <img src="assets/fig-speed-vs-local-training.png" alt="Weights and Biases line plot of train/epochs against training step for several X-VLA runs on local GPUs and on SPEED A100 nodes." width="1600" height="977" loading="lazy" class="bordered-img">
-        <figcaption>Training efficiency comparison between local GPUs and Concordia SPEED A100 nodes. Higher VRAM and cluster scheduling support enabled significantly larger stable batch sizes and faster effective convergence for VLA training.</figcaption>
+    <h3>X-VLA: low-light performance</h3>
+    <div class="split">
+      <div class="split-text">
+        <p>Fine-tuned for 5 epochs on ~6.7 h of data at 15 fps. With the March 30 demo deadline too close for GVL annotation and retraining, two workarounds:</p>
+        <ul class="ticks">
+          <li><code>--dataset.image_transforms=true</code>: random brightness/contrast/saturation jitter during training. Payoff: the model stays functional in low light.</li>
+          <li><code>n_action_steps</code> 4 → 100: 100-step diffusion denoising per action chunk works best for our onboard GPU. Trajectory quality noticeably improved; it self-corrects mid-handover.</li>
+        </ul>
+      </div>
+      <figure class="split-media">
+        <video src="assets/video-xvla-lowlight.mp4" poster="assets/video-xvla-lowlight-poster.jpg" width="480" height="854" autoplay muted loop playsinline controls preload="none" aria-label="In a dark room lit by a phone flashlight, MIMIC picks up a red X, hands it between its arms and places it in the centre square of the board."></video>
+        <figcaption>X-VLA completing pick, handover and place in low light, lit by a phone flashlight.</figcaption>
       </figure>
     </div>
 
@@ -281,13 +287,13 @@
         <tbody>
           <tr><td>A</td><td>Mimic Platform</td><td>Conceive an accessible bimanual mobile robot platform similar to MOVO</td><td>✓</td></tr>
           <tr><td>B</td><td>Mimic Platform</td><td>Implement data-collection and training pipeline for SOTA BC/VLA policies</td><td>✓</td></tr>
-          <tr><td>C</td><td>Mimic Platform</td><td>Keep design and build low-cost, under $3,000</td><td>–</td></tr>
+          <tr><td>C</td><td>Mimic Platform</td><td>Keep design and build low-cost, under $3,000</td><td class="no">–</td></tr>
           <tr><td>D</td><td>Mimic Platform</td><td>Autonomously complete an optimal game of tic-tac-toe</td><td>✓</td></tr>
           <tr><td>E</td><td>Physical AI</td><td>Train and evaluate multiple policy architectures (ACT, SmolVLA, X-VLA)</td><td>✓</td></tr>
           <tr><td>F</td><td>Physical AI</td><td>Deploy and benchmark SOTA imitation learning on physical hardware</td><td>✓</td></tr>
           <tr><td>G</td><td>Physical AI</td><td>Achieve high success rate in complex dexterity tasks in modified environments</td><td>✓</td></tr>
           <tr><td>H</td><td>MOVO Retrofit</td><td>Revamp MOVO (operational for IL, integrated control stack, AXE teleop)</td><td>✓</td></tr>
-          <tr><td>I</td><td>MOVO Retrofit</td><td>Deploy successful policies on MOVO</td><td>–</td></tr>
+          <tr><td>I</td><td>MOVO Retrofit</td><td>Deploy successful policies on MOVO</td><td class="no">–</td></tr>
           <tr><td>J</td><td>Axe4 Teleop</td><td>Develop 3D-printed bimanual teleoperation system for Kinova MOVO</td><td>✓</td></tr>
           <tr><td>K</td><td>Axe4 Teleop</td><td>Achieve leader-follower control of dual JACO arms and omnidirectional base</td><td>✓</td></tr>
           <tr><td>L</td><td>ELSEE</td><td>Achieve operator acceptance score &gt;4.0/5.0 with ELSEE-compliant survey</td><td>✓</td></tr>
@@ -302,17 +308,16 @@
 <section class="section" id="cost">
   <div class="container">
     <h2>Cost</h2>
-    <p><strong>Design Objective C: Keeping design and build low-cost set out to be under $3,000. Status: Achieved (Target Redefined).</strong></p>
-    <p>Through the use of open-source LeRobot hardware, 3D-printed components, and consumer-grade electronics, the team successfully developed the core bimanual mobile manipulator for approximately $2,500. As the project scaled, the requirement for edge AI inference of large-scale VLAs necessitated the installation of the Jupiter PC, which pushed the overall platform cost to just under $5,500. Even at $5,500, the platform remains an ultra-low-cost alternative to the &gt;$200,000 MOVO or typical $30,000+ research platforms.</p>
+    <p><strong>Design Objective C</strong> (under $3,000): <strong class="accent">Achieved (Target Redefined).</strong> The core bimanual mobile manipulator cost approximately $2,500; the Jupiter PC for edge VLA inference pushed the platform to just under $5,500, still ultra-low-cost against the &gt;$200,000 MOVO or typical $30,000+ research platforms.</p>
 
     <div class="pair">
       <figure style="flex: 1.887">
         <a href="assets/chart-platform-cost.svg"><img src="assets/chart-platform-cost.svg" alt="Bar chart of platform cost: MIMIC (ours) $5.5K; AhaRobot under $1K excluding compute; Trossen MobileAi $30K+; Mobile ALOHA $32K; Kinova Movo $200K+." width="800" height="424" loading="lazy" class="chart"></a>
-        <figcaption>Bimanual mobile manipulation platform comparison: cost of MIMIC versus commercial and open-source platforms (Table XII).</figcaption>
+        <figcaption>Cost of MIMIC versus commercial and open-source platforms.</figcaption>
       </figure>
       <figure style="flex: 1.802">
         <a href="assets/chart-cost-breakdown.svg"><img src="assets/chart-cost-breakdown.svg" alt="Bar chart of MIMIC hardware cost in CAD: Jupiter compute node $2,735.40; mobile base $1,245.85; arms (SO-101 ×4) $845.50; power and electronics $214.30; vision system $184.25; hardware and integration $172.37; subtotal $5,397.67." width="800" height="444" loading="lazy" class="chart"></a>
-        <figcaption>Detailed project cost breakdown for the MIMIC platform hardware (CAD).</figcaption>
+        <figcaption>MIMIC hardware cost breakdown (CAD).</figcaption>
       </figure>
     </div>
 
@@ -323,7 +328,7 @@
           <tr><th>Platform</th><th>Cost</th><th>Arms</th><th>DOF/Arm</th><th>Mobile Base</th><th>Open-Source</th><th>VLA Support</th></tr>
         </thead>
         <tbody>
-          <tr class="ours"><td><strong>MIMIC (ours)</strong></td><td class="best">$5.5K</td><td>2</td><td>5+1</td><td>Mecanum</td><td>✓</td><td>✓</td></tr>
+          <tr class="ours hl"><td class="key"><strong>MIMIC (ours)</strong></td><td class="best">$5.5K</td><td>2</td><td>5+1</td><td>Mecanum</td><td>✓</td><td>✓</td></tr>
           <tr><td>Mobile ALOHA</td><td>$32K</td><td>2</td><td>6+1</td><td>Differential Drive</td><td>Partial</td><td>ACT only</td></tr>
           <tr><td>Trossen MobileAi</td><td>$30K+</td><td>2</td><td>6+1</td><td>Mecanum</td><td>✗</td><td>✓</td></tr>
           <tr><td>AhaRobot</td><td>&lt;$1K<sup>*</sup></td><td>2</td><td>5+1</td><td>Mecanum</td><td>✓</td><td>✓</td></tr>
@@ -370,6 +375,111 @@
 
 <hr class="divider">
 
+<section class="section" id="gallery">
+  <div class="container">
+    <h2>Gallery</h2>
+    <div class="carousel" data-carousel>
+      <div class="carousel-track" tabindex="0" role="region" aria-label="Photo gallery (scroll horizontally)">
+        <figure class="slide">
+          <img src="assets/gallery/01-mimic-first-arms-setup.jpg" alt="Early MIMIC bench setup with yellow 3D-printed leader arms, a green follower arm on an aluminium rail and an overhead camera on a boom arm." width="1400" height="928" loading="lazy">
+          <figcaption>Early MIMIC bench setup: yellow 3D-printed leader arms and a green follower arm on an aluminium rail, overhead camera on a boom arm, lab desk with monitors.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/02-mimic-data-collection.jpg" alt="A team member at a curved monitor showing live multi-camera views, with yellow leader arms and a webcam beside the screen." width="1400" height="1050" loading="lazy">
+          <figcaption>Teleoperation data-collection session: a team member at a curved monitor showing live multi-camera views, with yellow PLA leader arms and a webcam beside the screen.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/03-petg-cf-arms-rebuild.jpg" alt="Rebuilt SO-101 follower arms printed in PETG-CF." width="1400" height="1050" loading="lazy">
+          <figcaption>Rebuilt SO-101 follower arms in PETG-CF used during the MIMIC hardware upgrade phase.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/04-joystick-pcb-esp32.jpg" alt="Fingers holding a small custom PCB with a joystick and an ESP32 Super Mini board." width="1400" height="1396" loading="lazy">
+          <figcaption>Custom joystick PCB with ESP32 Super Mini for bimanual base teleoperation during data collection.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/05-mimic-base-render.jpg" alt="CAD render of MIMIC&#x27;s mobile base with an aluminium-extrusion frame, perforated deck and four mecanum wheels." width="1371" height="961" loading="lazy">
+          <figcaption>CAD render of MIMIC's mobile base: aluminium-extrusion frame, perforated deck with motor-driver boards, four mecanum wheels.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/06-mimic-base-electronics-cad.jpg" alt="CAD render of driver boards, controller and power modules laid out on the perforated deck plate." width="1002" height="657" loading="lazy">
+          <figcaption>CAD render of the base electronics layout on the perforated deck plate (driver boards, controller, power modules).</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/07-mimic-base-electronics.jpg" alt="Photo of motor driver boards and a controller board wired on a carbon-fibre-pattern deck plate." width="1050" height="1400" loading="lazy">
+          <figcaption>The built base electronics: driver boards and an ESP32-style controller board wired on the carbon-fibre-pattern deck plate.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/08-jupiter-pc-rtx5070ti.jpg" alt="A compact PC case lit purple, with a GeForce RTX graphics card and liquid cooling." width="1400" height="1050" loading="lazy">
+          <figcaption>The Jupiter onboard PC under construction: compact case with a GeForce RTX graphics card and liquid cooling, lit purple.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/09-mimic-jupiter-installed.jpg" alt="The Jupiter PC mounted in the torso of the MIMIC robot." width="925" height="1400" loading="lazy">
+          <figcaption>Jupiter custom onboard computer installed on MIMIC after compute migration from Jetson Nano.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/10-mimic-isaac-sim.jpg" alt="Simulation render of the MIMIC robot in NVIDIA Isaac Sim." width="1050" height="1400" loading="lazy">
+          <figcaption>MIMIC robot rendered in NVIDIA Isaac Sim for simulation validation.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/11-mimic-in-lab.jpg" alt="The assembled MIMIC robot in a lab, arms on the top rail, PC tower lit green, mecanum base, ring light nearby." width="647" height="1400" loading="lazy">
+          <figcaption>MIMIC assembled in the lab: both arm pairs on the top rail, PC tower lit green, mecanum base, ring light and work tables around it.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/12-mimic-tictactoe-setup.jpg" alt="Wide view of a pine table with taped markings, red X and blue O pieces and red cloths, with MIMIC&#x27;s arms at the table edge." width="1400" height="647" loading="lazy">
+          <figcaption>Wide view of the tic-tac-toe workspace: pine table with taped markings, red X and blue O pieces, red cloths, MIMIC's arms and cameras at the table edge.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/13-mimic-arms-cloth-table.jpg" alt="MIMIC&#x27;s follower arms and cameras over a pine table with a red cloth in the taped workspace." width="1080" height="1391" loading="lazy">
+          <figcaption>MIMIC's follower arms and cameras at the pine table with a red cloth placed in the taped workspace.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/14-movo-dec-2025.jpg" alt="The Kinova MOVO in a lab, with two JACO arms, three-finger hands, exposed wiring and orange 3D-printed parts." width="1050" height="1400" loading="lazy">
+          <figcaption>The Kinova MOVO in the lab (Dec 2025): two JACO arms with three-finger hands, exposed wiring and orange 3D-printed parts.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/15-movo-lab-arms-open.jpg" alt="MOVO in an office lab with both arms extended outward, monitors and bookshelves behind." width="1050" height="1400" loading="lazy">
+          <figcaption>MOVO in the office lab with both JACO arms extended outward, monitors and bookshelves behind.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/16-movo-mar-2026.jpg" alt="MOVO in the lab with both arms raised forward, head display and torso wiring visible." width="1050" height="1400" loading="lazy">
+          <figcaption>MOVO in the lab (Mar 2026) with both JACO arms raised forward, head display and torso wiring visible.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/17-movo-isaac-sim.jpg" alt="Isaac Sim render of a single Kinova JACO arm above a table with a small red cube." width="1372" height="1136" loading="lazy">
+          <figcaption>Isaac Sim render of a single Kinova JACO arm above a table with a small red cube.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/18-axe-prototype-isaac-sim.jpg" alt="An early truss-link AXE prototype held in front of a monitor showing an arm simulation." width="1400" height="991" loading="lazy">
+          <figcaption>An early truss-link AXE prototype held in front of a monitor running an Isaac Sim arm simulation.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/19-axe-iterations.jpg" alt="Successive design iterations of the Axe4 teleoperation arm." width="1400" height="674" loading="lazy">
+          <figcaption>Axe4 design iterations</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/20-axe-final-render.jpg" alt="CAD render of the final AXE arm with black links, purple joint parts, a handle and a mounting base." width="619" height="540" loading="lazy">
+          <figcaption>CAD render of the final AXE teleoperation arm (black links, purple joint parts, handle and mounting base).</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/21-demo-movo-axe-teleop.jpg" alt="A seated operator drives MOVO&#x27;s arms with AXE controllers while team members watch; the robot&#x27;s camera view is projected behind." width="1400" height="788" loading="lazy">
+          <figcaption>Dual-arm demo: a seated operator drives MOVO's arms with AXE controllers while team members at the table watch; the robot's camera view is projected on the screen behind.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="assets/gallery/22-concordia-open-house.jpg" alt="Team members and visitors around MIMIC at the IEEE Concordia booth during an open house." width="1400" height="1050" loading="lazy">
+          <figcaption>Concordia open-house deployment context.</figcaption>
+        </figure>
+      </div>
+      <div class="carousel-nav" hidden>
+        <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4L14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
+        <p class="carousel-count" aria-live="polite"></p>
+        <button type="button" class="carousel-btn" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6L10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
 <section class="section" id="acknowledgements">
   <div class="container">
     <h2>Acknowledgements</h2>
@@ -377,7 +487,7 @@
       <img src="assets/team.jpg" alt="Six team members in matching black MIMIC t-shirts standing behind the Kinova MOVO, on the left, and the MIMIC robot's arms, on the right, in a hall with a capstone poster presentation sign." width="1600" height="1200" loading="lazy">
       <figcaption>The team with MOVO and MIMIC at the capstone poster presentation.</figcaption>
     </figure>
-    <p>Thank you to our supervisors, Dr. Krzysztof Skonieczny, Dr. David Meger, and Dr. Chris Yee Wong, and to Concordia University's Aerospace Robotics Laboratory, the McGill Mobile Robotics Lab, and the Living with Assistive and Interactive Robots Lab. Thank you to our investors, the Gina Cody School Innovation Fund and the Engineering and Computer Science Association, and to the Concordia IEEE Chapter.</p>
+    <p>Thank you to our supervisors, Dr. Krzysztof Skonieczny, Dr. David Meger, and Dr. Chris Yee Wong, and their labs; to our investors, the Gina Cody School Innovation Fund and the Engineering and Computer Science Association; and to the Concordia IEEE Chapter.</p>
   </div>
 </section>
 
@@ -401,6 +511,58 @@
 <footer>
   <p><a href="#top">Back to top &uarr;</a></p>
 </footer>
+
+<script>
+/* Gallery carousel: progressive enhancement. Without JS the track is a plain
+   horizontally scrolling, scroll-snapped strip. */
+(function () {
+  document.querySelectorAll('[data-carousel]').forEach(function (root) {
+    var track = root.querySelector('.carousel-track');
+    var nav = root.querySelector('.carousel-nav');
+    var counter = root.querySelector('.carousel-count');
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+    if (slides.length < 2) return;
+    nav.hidden = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var idx = 0, target = null, until = 0, t;
+    function pos(i) {
+      var s = slides[i];
+      var x = s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2;
+      return Math.max(0, Math.min(track.scrollWidth - track.clientWidth, x));
+    }
+    function nearest() {
+      var best = 0, bestD = Infinity;
+      slides.forEach(function (s, i) {
+        var d = Math.abs(pos(i) - track.scrollLeft);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      return best;
+    }
+    function show() { counter.textContent = (idx + 1) + ' / ' + slides.length; }
+    function go(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      var x = pos(idx), from = track.scrollLeft;
+      target = x; until = Date.now() + 1200;
+      show();
+      track.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' });
+      /* some browsers drop a smooth scroll that starts on a snap point; fall back to a jump */
+      setTimeout(function () { if (Math.abs(track.scrollLeft - from) < 1 && Math.abs(from - x) > 2) track.scrollTo({ left: x }); }, 350);
+    }
+    root.querySelectorAll('.carousel-btn').forEach(function (b) {
+      b.addEventListener('click', function () { go(idx + Number(b.getAttribute('data-dir'))); });
+    });
+    track.addEventListener('scroll', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        /* while a button-driven scroll is still travelling, keep its target */
+        if (target !== null && Date.now() < until && Math.abs(track.scrollLeft - target) > 2) return;
+        target = null; idx = nearest(); show();
+      }, 150);
+    }, { passive: true });
+    show();
+  });
+})();
+</script>
 
 </body>
 </html>

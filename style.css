@@ -1,6 +1,7 @@
 /* Project page stylesheet.
    Typography values follow the DriftQL page (Bulma 0.9.1 defaults + its index.css);
-   page structure follows TD-MPC. No framework, no JS. */
+   page structure follows TD-MPC. No framework; the only JS is a tiny optional
+   enhancement for the gallery carousel. */
 
 :root {
   --text: #4a4a4a;        /* body text (Bulma body) */
@@ -14,6 +15,15 @@
   --accent: #6d3fc4;      /* purple: badge, best result (matches charts) */
   --accent-tint: #b79df0;
   --accent-wash: #f4effc;
+  /* Brand gradient, sampled from assets/logo-mimic.png and the numbered callout
+     bubbles in the labelled CAD figures (blue top-left -> purple bottom-right). */
+  --grad-a: #8ea9ff;
+  --grad-b: #be5eff;
+  --grad: linear-gradient(120deg, var(--grad-a), var(--grad-b));
+  /* Same hues, deepened for text/bars on white (>= 4:1 against #fff). */
+  --grad-a-deep: #5b74ee;
+  --grad-b-deep: #9b4cf0;
+  --grad-deep: linear-gradient(120deg, var(--grad-a-deep), var(--grad-b-deep));
   --line: #e9e9e9;        /* table row rule */
   --line-strong: #d9d9d9;
   --rule: #d6dbdf;        /* TD-MPC section divider */
@@ -166,7 +176,7 @@ sup { font-size: 0.72em; line-height: 0; }
 .btn:hover { background: var(--pill-bg-hover); color: rgba(0, 0, 0, 0.7); }
 .btn svg { width: 1.1em; height: 1.1em; fill: currentColor; flex: none; }
 .btn.dark { background: rgb(47, 47, 47); color: #fff; }           /* TD-MPC style */
-.btn.dark:hover { background: rgb(54, 54, 54); color: #fff; }
+.btn.dark:hover, .btn.dark:focus-visible { background: var(--grad-deep); color: #fff; }
 .btn.disabled { background: #efefef; border-color: #d9d9d9; color: #777; pointer-events: none; }
 
 /* ---------- Hero media ---------- */
@@ -189,6 +199,15 @@ h2 {
   font-weight: 600;
   line-height: 1.125;
   text-align: center;
+}
+h2::after {                       /* thin brand-gradient rule under each section title */
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin: 0.75rem auto 0;
+  border-radius: 3px;
+  background: var(--grad);
 }
 h3 {
   margin: 2rem 0 0.75rem;
@@ -311,6 +330,16 @@ footer p { margin: 0.5rem auto; max-width: 640px; }
 .header h1 { margin: 0 0 2rem; font-size: inherit; font-weight: inherit; }
 .header h1 .title, .header h1 .tagline { display: block; }
 .header h1 .title { margin-bottom: 0.6rem; font-size: clamp(3.4rem, 8vw, 5rem); line-height: 1; }
+/* Gradient title text, with the solid ink colour as fallback */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .header h1 .title .smallcaps {
+    background: var(--grad-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
 .header h1 .tagline {
   max-width: 780px;
   margin: 0 auto;
@@ -352,6 +381,103 @@ table.results caption {
 .results tr.ours td { background: var(--accent-wash); }
 .results tr.subtotal td { border-bottom-color: var(--line-strong); }
 .results tr.total td { border-top: 1px solid var(--line-strong); }
+
+/* Highlighted rows: light purple wash + brand-gradient left edge; key cells in accent */
+.results tr.hl td { background-color: var(--accent-wash); }
+.results tr.hl td:first-child {
+  background-image: linear-gradient(180deg, var(--grad-a), var(--grad-b));
+  background-size: 3px 100%;
+  background-repeat: no-repeat;
+  background-position: left top;
+}
+.results tr.hl:hover td { background-color: #efe7fb; }
+.results .key, .results .key strong { color: var(--accent); font-weight: 700; }
+.results.objectives td:nth-child(4) { color: var(--accent); font-weight: 700; }
+.results.objectives td.no { color: #aaa; font-weight: 400; }
+
+/* Overview lead-in */
+.lead p { max-width: 760px; margin: 0 auto; color: var(--text); font-size: 1.15rem; line-height: 1.75; text-align: center; }
+
+/* Short bullet lists with a gradient dot */
+ul.ticks { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+ul.ticks li { position: relative; padding-left: 1.4rem; }
+ul.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.62em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--grad);
+}
+h3 { text-align: left; }
+
+/* ---------- Gallery carousel ---------- */
+.carousel { position: relative; }
+.carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1rem;
+  padding: 0.25rem 0 1rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-tint) transparent;
+}
+.carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.carousel-track .slide {
+  flex: none;
+  width: min(85vw, 560px);       /* every slide is the same box, so nothing jumps */
+  margin: 0;
+  scroll-snap-align: center;
+}
+.carousel-track .slide img {
+  width: 100%;
+  height: clamp(240px, 32vw, 400px);
+  object-fit: contain;           /* mixed aspect ratios: letterbox, never crop */
+  border-radius: var(--radius);
+  background: var(--pill-bg);
+}
+.carousel-track .slide figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+.carousel-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+.carousel-nav[hidden] { display: none; }
+.carousel-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(47, 47, 47);
+  color: #fff;
+  cursor: pointer;
+}
+.carousel-btn svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.carousel-btn:hover, .carousel-btn:focus-visible { background: var(--grad-deep); }
+.carousel-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.carousel-count {
+  min-width: 4.5rem;
+  margin: 0 !important;
+  color: var(--muted) !important;
+  font-family: var(--heading-font);
+  font-size: 0.95rem !important;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 
 /* Long-text tables: let text columns wrap */
 .results.models td:last-child, .results.models th:last-child { white-space: normal; text-align: left; min-width: 12rem; }
@@ -396,10 +522,10 @@ details.trials summary .tnum { color: inherit; }
 @media (max-width: 600px) {
   .header h1 .title { font-size: 3.2rem; }
   .author-grid { grid-template-columns: 1fr; gap: 0.2rem; font-size: 1.08rem; }
-  .abstract p, .hero-caption { font-size: 1.05rem; }
+  .abstract p, .hero-caption, .lead p { font-size: 1.05rem; }
   .pair { flex-direction: column; gap: 1.75rem; }
   .pair figure { flex: none !important; width: 100%; }
-  .pair video[height="1280"] { width: auto; max-width: 100%; max-height: 60vh; margin: 0 auto; }
+  .pair video[height="1280"], .pair img[height="1200"] { width: auto; max-width: 100%; max-height: 60vh; margin: 0 auto; }
   .logos { flex-wrap: nowrap; gap: 1rem; }
   .logos img { height: 28px; }
   .logos img.logo-square { height: 40px; }
@@ -425,4 +551,16 @@ details.trials summary .tnum { color: inherit; }
 }
 @media (max-width: 480px) {
   .grid.cols-3 { grid-template-columns: 1fr; }
+}
+
+/* Text beside a portrait video (low-light X-VLA block) */
+.split { display: flex; gap: 2rem; align-items: center; margin: 0 0 2rem; }
+.split-text { flex: 1 1 0; min-width: 0; }
+.split-media { flex: 0 0 auto; width: min(300px, 40%); margin: 0; }
+.split-media video { border-radius: var(--radius); background: #111; }
+.split-media figcaption { font-size: 0.95rem; }
+@media (max-width: 600px) {
+  .split { flex-direction: column; gap: 1rem; }
+  .split-media { width: 100%; }
+  .split-media video { width: auto; max-width: 100%; max-height: 60vh; margin: 0 auto; }
 }
