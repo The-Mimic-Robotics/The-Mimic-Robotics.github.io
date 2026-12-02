@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" width="800" height="424" role="img" aria-labelledby="t d" font-family="'Noto Sans', Arial, sans-serif">
+<title id="t">Bimanual mobile manipulation platform cost</title><desc id="d">Cost from Table XII: MIMIC $5.5K, AhaRobot under $1K excluding compute, Trossen MobileAi $30K+, Mobile ALOHA $32K, Kinova Movo $200K+.</desc>
+<rect width="800" height="424" fill="#ffffff"/>
+<text x="214" y="52.0" font-size="24" fill="#363636" text-anchor="end" font-weight="700" dominant-baseline="middle">MIMIC (ours)</text>
+<path d="M230,30 H238.375 Q242.375,30 242.375,34 V70 Q242.375,74 238.375,74 H230 Z" fill="#6d3fc4"/>
+<text x="254.375" y="53.0" font-size="24" fill="#363636" text-anchor="start" font-weight="700" dominant-baseline="middle">$5.5K</text>
+<text x="214" y="116.0" font-size="24" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">AhaRobot</text>
+<path d="M230,94 H230 Q233,94 233,97 V135 Q233,138 230,138 H230 Z" fill="#9a9a9a"/>
+<text x="245" y="117.0" font-size="24" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">&lt;$1K*</text>
+<text x="214" y="180.0" font-size="24" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Trossen MobileAi</text>
+<path d="M230,158 H293.5 Q297.5,158 297.5,162 V198 Q297.5,202 293.5,202 H230 Z" fill="#9a9a9a"/>
+<text x="309.5" y="181.0" font-size="24" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">$30K+</text>
+<text x="214" y="244.0" font-size="24" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Mobile ALOHA</text>
+<path d="M230,222 H298.0 Q302.0,222 302.0,226 V262 Q302.0,266 298.0,266 H230 Z" fill="#9a9a9a"/>
+<text x="314.0" y="245.0" font-size="24" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">$32K</text>
+<text x="214" y="308.0" font-size="24" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Kinova Movo</text>
+<path d="M230,286 H676.0 Q680.0,286 680.0,290 V326 Q680.0,330 676.0,330 H230 Z" fill="#9a9a9a"/>
+<text x="692.0" y="309.0" font-size="24" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">$200K+</text>
+<line x1="230" x2="230" y1="22" y2="338" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="20" y="370" font-size="19" fill="#6b6b6b" text-anchor="start" font-weight="400" dominant-baseline="middle">Cost as printed in the report; bars drawn at the printed figure.</text>
+<text x="20" y="398" font-size="19" fill="#6b6b6b" text-anchor="start" font-weight="400" dominant-baseline="middle">* Excludes onboard compute. With compute: ~$3–5K.</text>
+</svg>

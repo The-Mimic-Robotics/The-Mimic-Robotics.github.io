@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 444" width="800" height="444" role="img" aria-labelledby="t d" font-family="'Noto Sans', Arial, sans-serif">
+<title id="t">MIMIC platform hardware cost breakdown (CAD)</title><desc id="d">From Table IX: Jupiter compute node $2,735.40; mobile base $1,245.85; arms $845.50; power and electronics $214.30; vision system $184.25; hardware and integration $172.37; subtotal $5,397.67 CAD.</desc>
+<rect width="800" height="444" fill="#ffffff"/>
+<text x="284" y="51.0" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Jupiter compute node</text>
+<path d="M300,30 H636.0 Q640.0,30 640.0,34 V68 Q640.0,72 636.0,72 H300 Z" fill="#6d3fc4"/>
+<text x="652.0" y="52.0" font-size="23" fill="#363636" text-anchor="start" font-weight="700" dominant-baseline="middle">$2,735.40</text>
+<text x="284" y="111.0" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Mobile base</text>
+<path d="M300,90 H450.85450025590404 Q454.85450025590404,90 454.85450025590404,94 V128 Q454.85450025590404,132 450.85450025590404,132 H300 Z" fill="#b79df0"/>
+<text x="466.85450025590404" y="112.0" font-size="23" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">$1,245.85</text>
+<text x="284" y="171.0" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Arms (SO-101 ×4)</text>
+<path d="M300,150 H401.0924910433574 Q405.0924910433574,150 405.0924910433574,154 V188 Q405.0924910433574,192 401.0924910433574,192 H300 Z" fill="#b79df0"/>
+<text x="417.0924910433574" y="172.0" font-size="23" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">$845.50</text>
+<text x="284" y="231.0" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Power &amp; electronics</text>
+<path d="M300,210 H322.63668933245594 Q326.63668933245594,210 326.63668933245594,214 V248 Q326.63668933245594,252 322.63668933245594,252 H300 Z" fill="#b79df0"/>
+<text x="338.63668933245594" y="232.0" font-size="23" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">$214.30</text>
+<text x="284" y="291.0" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Vision system</text>
+<path d="M300,270 H318.9015866052497 Q322.9015866052497,270 322.9015866052497,274 V308 Q322.9015866052497,312 318.9015866052497,312 H300 Z" fill="#b79df0"/>
+<text x="334.9015866052497" y="292.0" font-size="23" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">$184.25</text>
+<text x="284" y="351.0" font-size="23" fill="#363636" text-anchor="end" font-weight="400" dominant-baseline="middle">Hardware &amp; integration</text>
+<path d="M300,330 H317.42494699129924 Q321.42494699129924,330 321.42494699129924,334 V368 Q321.42494699129924,372 317.42494699129924,372 H300 Z" fill="#b79df0"/>
+<text x="333.42494699129924" y="352.0" font-size="23" fill="#363636" text-anchor="start" font-weight="400" dominant-baseline="middle">$172.37</text>
+<line x1="300" x2="300" y1="22" y2="380" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="20" y="414" font-size="21" fill="#363636" text-anchor="start" font-weight="600" dominant-baseline="middle">MIMIC subtotal $5,397.67 (CAD)</text>
+</svg>
