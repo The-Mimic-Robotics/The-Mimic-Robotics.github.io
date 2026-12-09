@@ -597,3 +597,7 @@ details.trials summary .tnum { color: inherit; }
   .split-media.wide { width: 100%; }
   .split-media.wide video { width: 100%; max-height: none; }
 }
+
+/* Brand mark above the title */
+.brand-logo { display: block; width: 72px; height: 72px; margin: 0 auto 0.9rem; }
+@media (max-width: 600px) { .brand-logo { width: 56px; height: 56px; } }

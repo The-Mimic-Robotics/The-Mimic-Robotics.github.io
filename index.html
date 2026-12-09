@@ -19,6 +19,7 @@
 
 <header class="header">
   <div class="container">
+    <img class="brand-logo" src="assets/logo-mimic.png" alt="MIMIC logo" width="540" height="540">
     <h1>
       <span class="title"><span class="smallcaps">Mimic</span><span class="visually-hidden">:</span></span>
       <span class="tagline">Low-Cost Imitation Learning Bimanual Mobile Manipulation Platform and Implementation on Kinova MOVO with Custom Universal Teleoperation System</span>
@@ -44,12 +45,6 @@
       <li><span class="sup-name">Dr. David Meger</span><span class="sup-lab">McGill Mobile Robotics Lab</span></li>
       <li><span class="sup-name">Dr. Chris Yee Wong</span><span class="sup-lab">Living with Assistive and Interactive Robots Lab</span></li>
     </ul>
-
-    <div class="logos">
-      <img src="assets/logo-concordia.png" alt="Concordia University logo" width="914" height="221">
-      <img src="assets/logo-mcgill.png" alt="McGill University logo" width="1280" height="301">
-      <img src="assets/logo-mimic.png" alt="MIMIC logo" width="540" height="540" class="logo-square">
-    </div>
 
     <nav class="links" aria-label="Project links">
       <a class="btn dark" href="assets/mimic-capstone-final-report.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6V2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.5H8V13zm0 3.5h8V18H8v-1.5z"/></svg>Report (PDF, 44 MB)</a>
@@ -277,7 +272,7 @@
         <p>Fine-tuned for 5 epochs on ~6.7 h of data at 15 fps. With the March 30 demo deadline too close for GVL annotation and retraining, two workarounds:</p>
         <ul class="ticks">
           <li><code>--dataset.image_transforms=true</code>: random brightness/contrast/saturation jitter during training. Payoff: the model stays functional in low light.</li>
-          <li><code>n_action_steps</code> 4 → 100: 100-step diffusion denoising per action chunk works best for our onboard GPU. Trajectory quality noticeably improved; it self-corrects mid-handover.</li>
+          <li><code>n_action_steps</code> 4 → 100: found through testing to work best for our onboard GPU during inference. Trajectory quality noticeably improved; it self-corrects mid-handover.</li>
         </ul>
       </div>
       <figure class="split-media">
@@ -536,6 +531,7 @@
       <figcaption><b>The team</b> with MOVO and MIMIC at the capstone poster presentation.</figcaption>
     </figure>
     <p>Thank you to our supervisors, Dr. Krzysztof Skonieczny, Dr. David Meger, and Dr. Chris Yee Wong, and their labs; to our investors, the Gina Cody School Innovation Fund and the Engineering and Computer Science Association; and to the Concordia IEEE Chapter.</p>
+    <p>Thank you also to the undergraduate students who helped us along the way: Gabriel, for implementing the wireless joystick controllers, making the PCBs, software validation, codebase integration and data collection; Abu Riz, for the MoveIt collision avoidance setup using the RealSense point cloud; and Ethan Logie, for the merch and poster design.</p>
   </div>
 </section>
 
